@@ -97,6 +97,27 @@ Rust toolchain is installed and verified: `rustc`/`cargo` 1.100.0,
 `rust-anything` 3.2.0. `~/.cargo/bin` is **not on the default PATH** for
 non-login shells — prefix with `export PATH="$HOME/.cargo/bin:$PATH"`.
 
+**Laravel CLI 0.5.1** is installed at `~/.laravel/bin` (the installer added
+itself to `.bashrc`; for non-login shells use
+`export PATH="$HOME/.laravel/bin:$PATH"`).
+
+**PHP is NOT installed, so `laravel new` fails:**
+
+```
+{"success":false,"error":"`php` isn't installed; install PHP from https://php.new"}
+```
+
+The install script does not bundle PHP — it contains zero references to php,
+composer, or herd. Ubuntu 26.04 offers `php8.5-cli`, which needs sudo:
+
+```sh
+sudo apt install php8.5-cli php8.5-xml php8.5-mbstring php8.5-curl \
+                 php8.5-zip php8.5-sqlite3
+```
+
+Ask Gusman before assuming it is there. Note `laravel new` takes
+`--no-authentication`, not `--no-interaction`.
+
 **No Laravel-Rust project exists here yet.** Until one does, these references
 are reading material; the bundled per-version docs only appear once a project
 depends on the crate.
